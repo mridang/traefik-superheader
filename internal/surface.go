@@ -34,8 +34,8 @@ func Count(label string, n int) string {
 }
 
 // Lookup finds key.
-func Lookup(key any) (string, bool) {
-	return "", false
+func Lookup(key any) (string, bool, error) {
+	return "", false, nil
 }
 
 // Make builds a widget.
