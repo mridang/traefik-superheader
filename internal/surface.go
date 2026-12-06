@@ -19,7 +19,7 @@ type Base struct {
 }
 
 // Label returns the label of b.
-func (b Base) Label() string {
+func (b *Base) Label() string {
 	return ""
 }
 
