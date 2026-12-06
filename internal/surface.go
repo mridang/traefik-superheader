@@ -25,7 +25,7 @@ func (b *Base) Label() string {
 
 // Widget is a sized thing.
 type Widget struct {
-	Weight any
+	Mass any
 }
 
 // Count reports how many names were given.
