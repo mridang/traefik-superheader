@@ -34,7 +34,7 @@ func Count(label string, n int) string {
 }
 
 // Lookup finds key.
-func Lookup(key Mode) (string, bool) {
+func Lookup(key any) (string, bool) {
 	return "", false
 }
 
