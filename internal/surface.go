@@ -25,6 +25,7 @@ func (b Base) Label() string {
 
 // Widget is a sized thing.
 type Widget struct {
+	Base
 	Size int
 }
 
