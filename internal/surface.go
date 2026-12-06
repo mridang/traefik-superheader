@@ -11,7 +11,6 @@ const (
 // Reader reads a value.
 type Reader interface {
 	Read() string
-	Close() error
 }
 
 // Base is a named type that other types can embed.
