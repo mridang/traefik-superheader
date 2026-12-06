@@ -7,6 +7,7 @@ import (
 	"github.com/http-wasm/http-wasm-guest-tinygo/handler/api"
 )
 
+// LogMessage reports an invalid header value.
 func LogMessage(headerKey string, headerValue string) {
 	handler.Host.Log(api.LogLevelWarn,
 		"Warning: Incorrect configuration for header '"+headerKey+
