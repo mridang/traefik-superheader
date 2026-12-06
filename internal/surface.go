@@ -28,11 +28,6 @@ type Widget struct {
 	Mass any
 }
 
-// Count reports how many names were given.
-func Count(label string, n int) string {
-	return ""
-}
-
 // Lookup finds key.
 func Lookup(key any) (string, bool, error) {
 	return "", false, nil
