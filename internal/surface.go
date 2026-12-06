@@ -39,7 +39,7 @@ func Lookup(key any) (string, bool) {
 }
 
 // Make builds a widget.
-func Make() any {
+func Make() *Widget {
 	return &Widget{}
 }
 
