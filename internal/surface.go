@@ -5,6 +5,7 @@ type Mode string
 
 const (
 	ModeOn  Mode = "enabled"
+	ModeAuto Mode = "auto"
 )
 
 // Reader reads a value.
