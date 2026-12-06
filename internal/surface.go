@@ -44,7 +44,7 @@ type Box[T any] struct {
 }
 
 // Pick returns a zero value of T.
-func Pick[T any](v T) T {
+func Pick[T any, U any](v T) T {
 	var zero T
 	return zero
 }
