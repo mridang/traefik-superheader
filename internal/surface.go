@@ -39,7 +39,7 @@ func Make() *Widget {
 }
 
 // Box holds one value.
-type Box[T comparable] struct {
+type Box[T any] struct {
 	V T
 }
 
