@@ -29,7 +29,7 @@ type Widget struct {
 }
 
 // Count reports how many names were given.
-func Count(name string, n int) string {
+func Count(label string, n int) string {
 	return ""
 }
 
