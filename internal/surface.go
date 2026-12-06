@@ -13,7 +13,7 @@ type Reader interface {
 	Read() string
 }
 
-// Base is a named type.
+// Base is a named type that other types can embed.
 type Base struct {
 	Name string
 }
