@@ -4,7 +4,7 @@ package internal
 type Mode string
 
 const (
-	ModeOn  Mode = "on"
+	ModeOn  Mode = "enabled"
 )
 
 // Reader reads a value.
