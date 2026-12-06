@@ -1,7 +1,7 @@
 package internal
 
 type Config struct {
-	XFrameOptions                 string `json:"x-frame-options,omitempty"`
+	XFrameOptions                 string `json:"x-frame-options"`
 	XDnsPrefetchControl           string `json:"x-dns-prefetch-control,omitempty"`
 	XContentTypeOptions           string `json:"x-content-type-options,omitempty"`
 	StrictTransportSecurity       string `json:"strict-transport-security,omitempty"`
