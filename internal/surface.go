@@ -38,6 +38,11 @@ func Lookup(key string) (string, bool) {
 	return "", false
 }
 
+// Describe names the widget.
+func (w Widget) Describe() string {
+	return ""
+}
+
 // Make builds a widget.
 func Make() *Widget {
 	return &Widget{}
