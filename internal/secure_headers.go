@@ -15,6 +15,11 @@ func logMessage(headerKey string, headerValue string) {
 			"' is not a valid value. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"+headerKey)
 }
 
+// AddSecureHeaders sets the security headers on resp as configured in config.
+// Values are case-insensitive. "on" applies the recommended value, "off" skips
+// the header, and a valid header value is used as given. Any other value logs a
+// warning and the header is not set.
+//
 //nolint:cyclop,funlen,goconst // The function body requires complex validation, so cyclop is suppressed here.
 func AddSecureHeaders(config *Config, resp api.Response) {
 	h := resp.Headers()
