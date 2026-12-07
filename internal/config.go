@@ -1,5 +1,11 @@
+// Package internal holds the header logic of the superheader Traefik plugin.
 package internal
 
+// Config is the plugin configuration that Traefik passes as JSON. Each field
+// controls one response header: "on" applies the recommended value, "off"
+// leaves the header alone, and some fields also accept a specific header
+// value (see AddSecureHeaders). RemovePoweredBy set to "on" strips headers
+// that disclose server details.
 type Config struct {
 	XFrameOptions                 string `json:"x-frame-options,omitempty"`
 	XDnsPrefetchControl           string `json:"x-dns-prefetch-control,omitempty"`
