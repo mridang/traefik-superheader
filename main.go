@@ -25,12 +25,14 @@ var (
 	reqCounter uint32
 )
 
+// version is the plugin release, embedded from the VERSION file and logged at startup.
+//
 //go:embed VERSION
-var Version string
+var version string
 
 func main() {
 	handler.Host.EnableFeatures(api.FeatureBufferResponse)
-	handler.Host.Log(api.LogLevelInfo, "plugin version: "+strings.TrimSpace(Version))
+	handler.Host.Log(api.LogLevelInfo, "plugin version: "+strings.TrimSpace(version))
 
 	configBytes := handler.Host.GetConfig()
 	if len(configBytes) > 0 {
