@@ -7,7 +7,8 @@ import (
 	"github.com/http-wasm/http-wasm-guest-tinygo/handler/api"
 )
 
-func LogMessage(headerKey string, headerValue string) {
+// logMessage warns through the Traefik host log that a configured header value is not valid.
+func logMessage(headerKey string, headerValue string) {
 	handler.Host.Log(api.LogLevelWarn,
 		"Warning: Incorrect configuration for header '"+headerKey+
 			"'. '"+headerValue+
@@ -39,7 +40,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		LogMessage(XFrameOptions, config.XFrameOptions)
+		logMessage(XFrameOptions, config.XFrameOptions)
 	}
 
 	// X-DNS-Prefetch-Control
@@ -47,7 +48,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Enabled, Disabled:
 		h.Set(XDnsPrefetchControl, xd)
 	default:
-		LogMessage(XDnsPrefetchControl, config.XDnsPrefetchControl)
+		logMessage(XDnsPrefetchControl, config.XDnsPrefetchControl)
 	}
 
 	// X-Content-Type-Options
@@ -57,7 +58,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		LogMessage(XContentTypeOptions, config.XContentTypeOptions)
+		logMessage(XContentTypeOptions, config.XContentTypeOptions)
 	}
 
 	// Strict-Transport-Security
@@ -67,7 +68,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		LogMessage(StrictTransportSecurity, config.StrictTransportSecurity)
+		logMessage(StrictTransportSecurity, config.StrictTransportSecurity)
 	}
 
 	// Referrer-Policy
@@ -83,7 +84,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		LogMessage(ReferrerPolicy, config.ReferrerPolicy)
+		logMessage(ReferrerPolicy, config.ReferrerPolicy)
 	}
 
 	// X-XSS-Protection
@@ -95,7 +96,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		LogMessage(XXssProtection, config.XXssProtection)
+		logMessage(XXssProtection, config.XXssProtection)
 	}
 
 	// COOP
@@ -106,7 +107,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 		h.Set(CrossOriginOpenerPolicy, coop)
 	case Disabled:
 	default:
-		LogMessage(CrossOriginOpenerPolicy, config.CrossOriginOpenerPolicy)
+		logMessage(CrossOriginOpenerPolicy, config.CrossOriginOpenerPolicy)
 	}
 
 	// COEP
@@ -117,7 +118,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 		h.Set(CrossOriginEmbedderPolicy, coep)
 	case Disabled:
 	default:
-		LogMessage(CrossOriginEmbedderPolicy, config.CrossOriginEmbedderPolicy)
+		logMessage(CrossOriginEmbedderPolicy, config.CrossOriginEmbedderPolicy)
 	}
 
 	// CORP
@@ -128,7 +129,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 		h.Set(CrossOriginResourcePolicy, corp)
 	case Disabled:
 	default:
-		LogMessage(CrossOriginResourcePolicy, config.CrossOriginResourcePolicy)
+		logMessage(CrossOriginResourcePolicy, config.CrossOriginResourcePolicy)
 	}
 
 	// Origin-Agent-Cluster
@@ -137,7 +138,7 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 		h.Set(OriginAgentCluster, "?1")
 	case Disabled:
 	default:
-		LogMessage(OriginAgentCluster, config.OriginAgentCluster)
+		logMessage(OriginAgentCluster, config.OriginAgentCluster)
 	}
 
 	// X-Permitted-Cross-Domain-Policies
@@ -148,6 +149,6 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 		h.Set(XPermittedCrossDomainPolicies, xpcdp)
 	case Disabled:
 	default:
-		LogMessage(XPermittedCrossDomainPolicies, config.XPermittedCrossDomainPolicies)
+		logMessage(XPermittedCrossDomainPolicies, config.XPermittedCrossDomainPolicies)
 	}
 }
