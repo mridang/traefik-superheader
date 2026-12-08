@@ -1,5 +1,7 @@
 package internal
 
+// Header names the plugin sets, plus the Enabled and Disabled values that the
+// Config fields accept.
 const (
 	XFrameOptions                 = "X-Frame-Options"
 	XDnsPrefetchControl           = "X-DNS-Prefetch-Control"
