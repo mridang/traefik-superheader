@@ -79,7 +79,7 @@ func main() {
 		internal.AddSecureHeaders(&cfg, resp)
 
 		if cfg.RemovePoweredBy == "on" {
-			internal.StripHeaders(resp)
+			internal.RemoveHeaders(resp)
 		}
 	}
 }
