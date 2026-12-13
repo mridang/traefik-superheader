@@ -5,7 +5,7 @@ iconPath: icon.png
 summary: A Traefik plugin to add the common security headers
 runtime: wasm
 testData:
-  x-frame-options: "sameorigin"
+  frame-options: "sameorigin"
   x-dns-prefetch-control: "off"
   x-content-type-options: "on"
   strict-transport-security: "on"

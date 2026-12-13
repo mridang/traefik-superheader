@@ -40,7 +40,7 @@ func main() {
 		_ = json.Unmarshal(configBytes, &cfg)
 	} else {
 		cfg = config.Config{
-			XFrameOptions:                 "DENY",
+			FrameOptions:                  "DENY",
 			XDnsPrefetchControl:           "on",
 			XContentTypeOptions:           "on",
 			StrictTransportSecurity:       "on",

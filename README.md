@@ -41,7 +41,7 @@ middlewares:
   superheader:
     plugin:
       superheader:
-        x-frame-options: DENY
+        frame-options: DENY
         x-dns-prefetch-control: off
         x-content-type-options: nosniff
         strict-transport-security: max-age=31536000; includeSubDomains
@@ -66,7 +66,7 @@ traefik \
   --providers.file.filename=traefik.yml \
   --experimental.plugins.superheader.moduleName=github.com/mridang/traefik-superheader \
   --experimental.plugins.superheader.version=v0.1.0 \
-  --http.middlewares.superheader.plugin.superheader.x-frame-options=DENY \
+  --http.middlewares.superheader.plugin.superheader.frame-options=DENY \
   --http.middlewares.superheader.plugin.superheader.x-dns-prefetch-control=off \
   --http.middlewares.superheader.plugin.superheader.x-content-type-options=nosniff \
   --http.middlewares.superheader.plugin.superheader.strict-transport-security="max-age=31536000; includeSubDomains" \
@@ -118,7 +118,7 @@ services:
       - traefik.enable=true
       - traefik.http.routers.bar.rule=PathPrefix(`/bar`)
       - traefik.http.routers.bar.middlewares=securebar
-      - traefik.http.middlewares.securebar.plugin.superheader.x-frame-options="DENY"
+      - traefik.http.middlewares.securebar.plugin.superheader.frame-options="DENY"
       - traefik.http.routers.bar.entrypoints=web
 
   # A sample service that does not use the middleware at all
@@ -141,7 +141,7 @@ the values are case-insensitive.
 
 #### Configuring the X-Frame-Options Header
 
-This header can be configured by the "x-frame-options" header to control whether
+This header can be configured by the "frame-options" header to control whether
 a browser should be allowed to render a page in a `<frame>`, `<iframe>`,
 `<embed>`, or `<object>`.
 

@@ -26,7 +26,7 @@ func logMessage(headerKey string, headerValue string) {
 func AddSecureHeaders(cfg *config.Config, resp api.Response) {
 	h := resp.Headers()
 
-	xf := strings.ToLower(cfg.XFrameOptions)
+	xf := strings.ToLower(cfg.FrameOptions)
 	xd := strings.ToLower(cfg.XDnsPrefetchControl)
 	xc := strings.ToLower(cfg.XContentTypeOptions)
 	st := strings.ToLower(cfg.StrictTransportSecurity)
@@ -47,7 +47,7 @@ func AddSecureHeaders(cfg *config.Config, resp api.Response) {
 	case Disabled:
 		// skip
 	default:
-		logMessage(XFrameOptions, cfg.XFrameOptions)
+		logMessage(XFrameOptions, cfg.FrameOptions)
 	}
 
 	// X-DNS-Prefetch-Control

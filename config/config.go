@@ -7,7 +7,7 @@ package config
 // value (see AddSecureHeaders). RemovePoweredBy set to "on" strips headers
 // that disclose server details.
 type Config struct {
-	XFrameOptions                 string `json:"x-frame-options,omitempty"`
+	FrameOptions                  string `json:"frame-options,omitempty"`
 	XDnsPrefetchControl           string `json:"x-dns-prefetch-control,omitempty"`
 	XContentTypeOptions           string `json:"x-content-type-options,omitempty"`
 	StrictTransportSecurity       string `json:"strict-transport-security,omitempty"`
@@ -24,8 +24,8 @@ type Config struct {
 // SetDefaults ensures the default "on" values are applied if fields are empty.
 // This replaces the old CreateConfig() function.
 func (c *Config) SetDefaults() {
-	if c.XFrameOptions == "" {
-		c.XFrameOptions = "on"
+	if c.FrameOptions == "" {
+		c.FrameOptions = "on"
 	}
 	if c.XDnsPrefetchControl == "" {
 		c.XDnsPrefetchControl = "on"

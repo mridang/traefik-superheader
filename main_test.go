@@ -104,13 +104,13 @@ func assertResponseHeader(t *testing.T, key string, expected any, configure func
 
 func TestXFrameOptions(t *testing.T) {
 	assertResponseHeader(t, "X-Frame-Options", "DENY", func(c *config.Config) {
-		c.XFrameOptions = "DENY"
+		c.FrameOptions = "DENY"
 	})
 	assertResponseHeader(t, "X-Frame-Options", "SAMEORIGIN", func(c *config.Config) {
-		c.XFrameOptions = "SAMEORIGIN"
+		c.FrameOptions = "SAMEORIGIN"
 	})
 	assertResponseHeader(t, "X-Frame-Options", nil, func(c *config.Config) {
-		c.XFrameOptions = "invalid"
+		c.FrameOptions = "invalid"
 	})
 }
 
