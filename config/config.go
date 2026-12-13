@@ -1,5 +1,5 @@
-// Package internal holds the header logic of the superheader Traefik plugin.
-package internal
+// Package config holds the settings of the superheader Traefik plugin, which Traefik passes as JSON.
+package config
 
 // Config is the plugin configuration that Traefik passes as JSON. Each field
 // controls one response header: "on" applies the recommended value, "off"

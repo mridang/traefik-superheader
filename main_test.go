@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/tetratelabs/wazero"
 
-	"github.com/mridang/traefik-superheader/internal"
+	"github.com/mridang/traefik-superheader/config"
 )
 
 func loadWasm(t *testing.T) []byte {
@@ -46,7 +46,7 @@ func loadWasm(t *testing.T) []byte {
 	return b
 }
 
-func createHandler(t *testing.T, config *internal.Config) (http.Handler, error) {
+func createHandler(t *testing.T, settings *config.Config) (http.Handler, error) {
 	mock := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Server", "Go")
 		w.Header().Set("X-Powered-By", "Go")
@@ -55,7 +55,7 @@ func createHandler(t *testing.T, config *internal.Config) (http.Handler, error) 
 
 	wasm := loadWasm(t)
 
-	cfg, err := json.Marshal(config)
+	cfg, err := json.Marshal(settings)
 	if err != nil {
 		return nil, err
 	}
@@ -78,12 +78,12 @@ func createHandler(t *testing.T, config *internal.Config) (http.Handler, error) 
 	return mw.NewHandler(ctx, mock), nil
 }
 
-func assertResponseHeader(t *testing.T, key string, expected any, configure func(*internal.Config)) {
-	config := &internal.Config{}
-	config.SetDefaults()
-	configure(config)
+func assertResponseHeader(t *testing.T, key string, expected any, configure func(*config.Config)) {
+	settings := &config.Config{}
+	settings.SetDefaults()
+	configure(settings)
 
-	h, err := createHandler(t, config)
+	h, err := createHandler(t, settings)
 	if err != nil {
 		t.Fatalf("handler creation failed: %v", err)
 	}
@@ -103,37 +103,37 @@ func assertResponseHeader(t *testing.T, key string, expected any, configure func
 }
 
 func TestXFrameOptions(t *testing.T) {
-	assertResponseHeader(t, "X-Frame-Options", "DENY", func(c *internal.Config) {
+	assertResponseHeader(t, "X-Frame-Options", "DENY", func(c *config.Config) {
 		c.XFrameOptions = "DENY"
 	})
-	assertResponseHeader(t, "X-Frame-Options", "SAMEORIGIN", func(c *internal.Config) {
+	assertResponseHeader(t, "X-Frame-Options", "SAMEORIGIN", func(c *config.Config) {
 		c.XFrameOptions = "SAMEORIGIN"
 	})
-	assertResponseHeader(t, "X-Frame-Options", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-Frame-Options", nil, func(c *config.Config) {
 		c.XFrameOptions = "invalid"
 	})
 }
 
 func TestXDNSPrefetchControl(t *testing.T) {
-	assertResponseHeader(t, "X-DNS-Prefetch-Control", "on", func(c *internal.Config) {
+	assertResponseHeader(t, "X-DNS-Prefetch-Control", "on", func(c *config.Config) {
 		c.XDnsPrefetchControl = "on"
 	})
-	assertResponseHeader(t, "X-DNS-Prefetch-Control", "off", func(c *internal.Config) {
+	assertResponseHeader(t, "X-DNS-Prefetch-Control", "off", func(c *config.Config) {
 		c.XDnsPrefetchControl = "off"
 	})
-	assertResponseHeader(t, "X-DNS-Prefetch-Control", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-DNS-Prefetch-Control", nil, func(c *config.Config) {
 		c.XDnsPrefetchControl = "invalid"
 	})
 }
 
 func TestXContentTypeOptions(t *testing.T) {
-	assertResponseHeader(t, "X-Content-Type-Options", "nosniff", func(c *internal.Config) {
+	assertResponseHeader(t, "X-Content-Type-Options", "nosniff", func(c *config.Config) {
 		c.XContentTypeOptions = "on"
 	})
-	assertResponseHeader(t, "X-Content-Type-Options", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-Content-Type-Options", nil, func(c *config.Config) {
 		c.XContentTypeOptions = "off"
 	})
-	assertResponseHeader(t, "X-Content-Type-Options", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-Content-Type-Options", nil, func(c *config.Config) {
 		c.XContentTypeOptions = "invalid"
 	})
 }
@@ -143,11 +143,11 @@ func TestStrictTransportSecurity(t *testing.T) {
 		t,
 		"Strict-Transport-Security",
 		"max-age=31536000; includeSubDomains",
-		func(c *internal.Config) {
+		func(c *config.Config) {
 			c.StrictTransportSecurity = "on"
 		},
 	)
-	assertResponseHeader(t, "Strict-Transport-Security", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Strict-Transport-Security", nil, func(c *config.Config) {
 		c.StrictTransportSecurity = "off"
 	})
 }
@@ -161,24 +161,24 @@ func TestReferrerPolicy(t *testing.T) {
 
 	for _, p := range policies {
 		val := p
-		assertResponseHeader(t, "Referrer-Policy", p, func(c *internal.Config) {
+		assertResponseHeader(t, "Referrer-Policy", p, func(c *config.Config) {
 			c.ReferrerPolicy = val
 		})
 	}
 
-	assertResponseHeader(t, "Referrer-Policy", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Referrer-Policy", nil, func(c *config.Config) {
 		c.ReferrerPolicy = "off"
 	})
 }
 
 func TestXXSSProtection(t *testing.T) {
-	assertResponseHeader(t, "X-XSS-Protection", "1", func(c *internal.Config) {
+	assertResponseHeader(t, "X-XSS-Protection", "1", func(c *config.Config) {
 		c.XXssProtection = "on"
 	})
-	assertResponseHeader(t, "X-XSS-Protection", "1; mode=block", func(c *internal.Config) {
+	assertResponseHeader(t, "X-XSS-Protection", "1; mode=block", func(c *config.Config) {
 		c.XXssProtection = "block"
 	})
-	assertResponseHeader(t, "X-XSS-Protection", "", func(c *internal.Config) {
+	assertResponseHeader(t, "X-XSS-Protection", "", func(c *config.Config) {
 		c.XXssProtection = "off"
 	})
 }
@@ -188,12 +188,12 @@ func TestCrossOriginOpenerPolicy(t *testing.T) {
 
 	for _, p := range policies {
 		val := p
-		assertResponseHeader(t, "Cross-Origin-Opener-Policy", p, func(c *internal.Config) {
+		assertResponseHeader(t, "Cross-Origin-Opener-Policy", p, func(c *config.Config) {
 			c.CrossOriginOpenerPolicy = val
 		})
 	}
 
-	assertResponseHeader(t, "Cross-Origin-Opener-Policy", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Cross-Origin-Opener-Policy", nil, func(c *config.Config) {
 		c.CrossOriginOpenerPolicy = "off"
 	})
 }
@@ -203,21 +203,21 @@ func TestCrossOriginEmbedderPolicy(t *testing.T) {
 
 	for _, p := range policies {
 		val := p
-		assertResponseHeader(t, "Cross-Origin-Embedder-Policy", p, func(c *internal.Config) {
+		assertResponseHeader(t, "Cross-Origin-Embedder-Policy", p, func(c *config.Config) {
 			c.CrossOriginEmbedderPolicy = val
 		})
 	}
 
-	assertResponseHeader(t, "Cross-Origin-Embedder-Policy", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Cross-Origin-Embedder-Policy", nil, func(c *config.Config) {
 		c.CrossOriginEmbedderPolicy = "off"
 	})
 }
 
 func TestOriginAgentCluster(t *testing.T) {
-	assertResponseHeader(t, "Origin-Agent-Cluster", "?1", func(c *internal.Config) {
+	assertResponseHeader(t, "Origin-Agent-Cluster", "?1", func(c *config.Config) {
 		c.OriginAgentCluster = "on"
 	})
-	assertResponseHeader(t, "Origin-Agent-Cluster", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Origin-Agent-Cluster", nil, func(c *config.Config) {
 		c.OriginAgentCluster = "off"
 	})
 }
@@ -227,12 +227,12 @@ func TestCrossOriginResourcePolicy(t *testing.T) {
 
 	for _, p := range policies {
 		val := p
-		assertResponseHeader(t, "Cross-Origin-Resource-Policy", p, func(c *internal.Config) {
+		assertResponseHeader(t, "Cross-Origin-Resource-Policy", p, func(c *config.Config) {
 			c.CrossOriginResourcePolicy = val
 		})
 	}
 
-	assertResponseHeader(t, "Cross-Origin-Resource-Policy", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "Cross-Origin-Resource-Policy", nil, func(c *config.Config) {
 		c.CrossOriginResourcePolicy = "off"
 	})
 }
@@ -245,21 +245,21 @@ func TestXPermittedCrossDomainPolicies(t *testing.T) {
 
 	for _, p := range policies {
 		val := p
-		assertResponseHeader(t, "X-Permitted-Cross-Domain-Policies", p, func(c *internal.Config) {
+		assertResponseHeader(t, "X-Permitted-Cross-Domain-Policies", p, func(c *config.Config) {
 			c.XPermittedCrossDomainPolicies = val
 		})
 	}
 
-	assertResponseHeader(t, "X-Permitted-Cross-Domain-Policies", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-Permitted-Cross-Domain-Policies", nil, func(c *config.Config) {
 		c.XPermittedCrossDomainPolicies = "off"
 	})
 }
 
 func TestRemovePoweredBy(t *testing.T) {
-	assertResponseHeader(t, "X-Powered-By", nil, func(c *internal.Config) {
+	assertResponseHeader(t, "X-Powered-By", nil, func(c *config.Config) {
 		c.RemovePoweredBy = "on"
 	})
-	assertResponseHeader(t, "X-Powered-By", "go", func(c *internal.Config) {
+	assertResponseHeader(t, "X-Powered-By", "go", func(c *config.Config) {
 		c.RemovePoweredBy = "off"
 	})
 }

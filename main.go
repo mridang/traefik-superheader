@@ -10,6 +10,7 @@ import (
 	"github.com/http-wasm/http-wasm-guest-tinygo/handler"
 	"github.com/http-wasm/http-wasm-guest-tinygo/handler/api"
 
+	"github.com/mridang/traefik-superheader/config"
 	"github.com/mridang/traefik-superheader/internal"
 )
 
@@ -20,7 +21,7 @@ const (
 
 //nolint:gochecknoglobals // Traefik WASM requires global configuration and timing state.
 var (
-	cfg        internal.Config
+	cfg        config.Config
 	startTimes [ctxMask + 1]int64
 	reqCounter uint32
 )
@@ -38,7 +39,7 @@ func main() {
 	if len(configBytes) > 0 {
 		_ = json.Unmarshal(configBytes, &cfg)
 	} else {
-		cfg = internal.Config{
+		cfg = config.Config{
 			XFrameOptions:                 "DENY",
 			XDnsPrefetchControl:           "on",
 			XContentTypeOptions:           "on",

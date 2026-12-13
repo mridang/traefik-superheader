@@ -1,4 +1,4 @@
-package internal_test
+package config_test
 
 import (
 	"fmt"
@@ -8,7 +8,7 @@ import (
 	"testing"
 	"unicode"
 
-	"github.com/mridang/traefik-superheader/internal"
+	"github.com/mridang/traefik-superheader/config"
 )
 
 // toDashCase converts a camelCase or PascalCase field name to dash-case.
@@ -64,7 +64,7 @@ func ValidateConfigJSONTags(cfg any) error {
 }
 
 func TestValidateConfigJSONTags(t *testing.T) {
-	err := ValidateConfigJSONTags(internal.Config{})
+	err := ValidateConfigJSONTags(config.Config{})
 	if err != nil {
 		t.Errorf("ValidateConfigJSONTags() error = %v", err)
 	}
