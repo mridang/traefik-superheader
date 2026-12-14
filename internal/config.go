@@ -19,9 +19,11 @@ type Config struct {
 	OriginAgentCluster            string `json:"origin-agent-cluster,omitempty"`
 	XPermittedCrossDomainPolicies string `json:"x-permitted-cross-domain-policies,omitempty"`
 	RemovePoweredBy               string `json:"remove-powered-by,omitempty"`
+	// Debug is optional.
+	Debug string `json:"debug,omitempty"`
 }
 
-// SetDefaults ensures the default "on" values are applied if fields are empty.
+// SetDefaults makes sure the default "on" values are applied if fields are empty.
 // This replaces the old CreateConfig() function.
 func (c *Config) SetDefaults() {
 	if c.XFrameOptions == "" {

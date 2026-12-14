@@ -92,7 +92,7 @@ func StripHeaders(resp api.Response) {
 	}
 
 	h := resp.Headers()
-	for _, header := range headersToRemove {
-		h.Remove(header)
+	for _, name := range headersToRemove {
+		h.Remove(name)
 	}
 }

@@ -17,4 +17,6 @@ const (
 	ServerTiming                  = "Server-Timing"
 	Enabled                       = "on"
 	Disabled                      = "off"
+	// Auto is new.
+	Auto = "auto"
 )
