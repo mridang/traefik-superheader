@@ -16,7 +16,7 @@ import (
 //
 // This method works in a case-insensitive manner, meaning it will remove headers like
 // "X-Powered-By", "x-powered-by", or any case variation.
-func StripHeaders(resp api.Response) {
+func StripHeaders(resp api.Response, _ bool) {
 	// List of headers to strip
 	headersToRemove := []string{
 		"$wsep",

@@ -21,7 +21,7 @@ func logMessage(headerKey string, headerValue string) {
 // warning and the header is not set.
 //
 //nolint:cyclop,funlen,goconst // The function body requires complex validation, so cyclop is suppressed here.
-func AddSecureHeaders(config *Config, resp api.Response) {
+func ApplySecureHeaders(config *Config, resp api.Response) {
 	h := resp.Headers()
 
 	xf := strings.ToLower(config.XFrameOptions)
@@ -33,13 +33,12 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	coop := strings.ToLower(config.CrossOriginOpenerPolicy)
 	coep := strings.ToLower(config.CrossOriginEmbedderPolicy)
 	corp := strings.ToLower(config.CrossOriginResourcePolicy)
-	oac := strings.ToLower(config.OriginAgentCluster)
 	xpcdp := strings.ToLower(config.XPermittedCrossDomainPolicies)
 
 	// X-Frame-Options
 	switch xf {
 	case Enabled:
-		h.Set(XFrameOptions, "deny")
+		h.Set(XFrameOptions, "sameorigin")
 	case "deny", "sameorigin":
 		h.Set(XFrameOptions, xf)
 	case Disabled:
@@ -135,15 +134,6 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 	default:
 		logMessage(CrossOriginResourcePolicy, config.CrossOriginResourcePolicy)
-	}
-
-	// Origin-Agent-Cluster
-	switch oac {
-	case Enabled:
-		h.Set(OriginAgentCluster, "?1")
-	case Disabled:
-	default:
-		logMessage(OriginAgentCluster, config.OriginAgentCluster)
 	}
 
 	// X-Permitted-Cross-Domain-Policies

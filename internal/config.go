@@ -7,7 +7,7 @@ package internal
 // value (see AddSecureHeaders). RemovePoweredBy set to "on" strips headers
 // that disclose server details.
 type Config struct {
-	XFrameOptions                 string `json:"x-frame-options,omitempty"`
+	XFrameOptions                 string `json:"frame-options,omitempty"`
 	XDnsPrefetchControl           string `json:"x-dns-prefetch-control,omitempty"`
 	XContentTypeOptions           string `json:"x-content-type-options,omitempty"`
 	StrictTransportSecurity       string `json:"strict-transport-security,omitempty"`
@@ -16,14 +16,13 @@ type Config struct {
 	CrossOriginOpenerPolicy       string `json:"cross-origin-opener-policy,omitempty"`
 	CrossOriginEmbedderPolicy     string `json:"cross-origin-embedder-policy,omitempty"`
 	CrossOriginResourcePolicy     string `json:"cross-origin-resource-policy,omitempty"`
-	OriginAgentCluster            string `json:"origin-agent-cluster,omitempty"`
 	XPermittedCrossDomainPolicies string `json:"x-permitted-cross-domain-policies,omitempty"`
 	RemovePoweredBy               string `json:"remove-powered-by,omitempty"`
 }
 
 // SetDefaults ensures the default "on" values are applied if fields are empty.
 // This replaces the old CreateConfig() function.
-func (c *Config) SetDefaults() {
+func (c *Config) applyDefaults() {
 	if c.XFrameOptions == "" {
 		c.XFrameOptions = "on"
 	}
@@ -50,9 +49,6 @@ func (c *Config) SetDefaults() {
 	}
 	if c.CrossOriginResourcePolicy == "" {
 		c.CrossOriginResourcePolicy = "on"
-	}
-	if c.OriginAgentCluster == "" {
-		c.OriginAgentCluster = "on"
 	}
 	if c.XPermittedCrossDomainPolicies == "" {
 		c.XPermittedCrossDomainPolicies = "on"

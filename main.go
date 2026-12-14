@@ -48,7 +48,6 @@ func main() {
 			CrossOriginOpenerPolicy:       "on",
 			CrossOriginEmbedderPolicy:     "on",
 			CrossOriginResourcePolicy:     "on",
-			OriginAgentCluster:            "on",
 			XPermittedCrossDomainPolicies: "on",
 			RemovePoweredBy:               "on",
 		}
@@ -72,14 +71,14 @@ func main() {
 		elapsedMs := (time.Now().UnixNano() - start) / milli
 
 		resp.Headers().Add(
-			internal.ServerTiming,
+			internal.ServerTimingHeader,
 			"wasm;dur="+strconv.FormatInt(elapsedMs, 10),
 		)
 
-		internal.AddSecureHeaders(&cfg, resp)
+		internal.ApplySecureHeaders(&cfg, resp)
 
 		if cfg.RemovePoweredBy == "on" {
-			internal.StripHeaders(resp)
+			internal.StripHeaders(resp, true)
 		}
 	}
 }
