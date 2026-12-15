@@ -15,13 +15,13 @@ func logMessage(headerKey string, headerValue string) {
 			"' is not a valid value. See https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/"+headerKey)
 }
 
-// AddSecureHeaders sets the security headers on resp as configured in config.
+// ApplySecureHeaders sets the security headers on resp as configured in config.
 // Values are case-insensitive. "on" applies the recommended value, "off" skips
 // the header, and a valid header value is used as given. Any other value logs a
 // warning and the header is not set.
 //
 //nolint:cyclop,funlen,goconst // The function body requires complex validation, so cyclop is suppressed here.
-func AddSecureHeaders(config *Config, resp api.Response) {
+func ApplySecureHeaders(config *Config, resp api.Response) {
 	h := resp.Headers()
 
 	xf := strings.ToLower(config.XFrameOptions)
@@ -33,7 +33,6 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	coop := strings.ToLower(config.CrossOriginOpenerPolicy)
 	coep := strings.ToLower(config.CrossOriginEmbedderPolicy)
 	corp := strings.ToLower(config.CrossOriginResourcePolicy)
-	oac := strings.ToLower(config.OriginAgentCluster)
 	xpcdp := strings.ToLower(config.XPermittedCrossDomainPolicies)
 
 	// X-Frame-Options
@@ -135,15 +134,6 @@ func AddSecureHeaders(config *Config, resp api.Response) {
 	case Disabled:
 	default:
 		logMessage(CrossOriginResourcePolicy, config.CrossOriginResourcePolicy)
-	}
-
-	// Origin-Agent-Cluster
-	switch oac {
-	case Enabled:
-		h.Set(OriginAgentCluster, "?1")
-	case Disabled:
-	default:
-		logMessage(OriginAgentCluster, config.OriginAgentCluster)
 	}
 
 	// X-Permitted-Cross-Domain-Policies

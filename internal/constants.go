@@ -12,9 +12,7 @@ const (
 	CrossOriginOpenerPolicy       = "Cross-Origin-Opener-Policy"
 	CrossOriginEmbedderPolicy     = "Cross-Origin-Embedder-Policy"
 	CrossOriginResourcePolicy     = "Cross-Origin-Resource-Policy"
-	OriginAgentCluster            = "Origin-Agent-Cluster"
 	XPermittedCrossDomainPolicies = "X-Permitted-Cross-Domain-Policies"
-	ServerTiming                  = "Server-Timing"
 	Enabled                       = "on"
-	Disabled                      = "off"
+	Disabled                      = "disabled"
 )

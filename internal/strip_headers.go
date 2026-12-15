@@ -16,7 +16,7 @@ import (
 //
 // This method works in a case-insensitive manner, meaning it will remove headers like
 // "X-Powered-By", "x-powered-by", or any case variation.
-func StripHeaders(resp api.Response) {
+func StripHeaders(resp api.Response, extra []string) {
 	// List of headers to strip
 	headersToRemove := []string{
 		"$wsep",
@@ -90,6 +90,8 @@ func StripHeaders(resp api.Response) {
 		"X-dtInjectedServlet",
 		"X-ruxit-JS-Agent",
 	}
+
+	headersToRemove = append(headersToRemove, extra...)
 
 	h := resp.Headers()
 	for _, header := range headersToRemove {
